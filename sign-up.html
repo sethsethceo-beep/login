@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Sign up</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url("main.jpg") no-repeat center center/cover;
+            overflow: hidden;
+        }
+        /* Dark overlay */
+        
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        /* Glass Card */
+        
+        .login-box {
+            position: relative;
+            width: 350px;
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            color: #fff;
+            text-align: center;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+        
+        .login-box h2 {
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px #615c5c;
+        }
+        
+        .input-box {
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #fff;
+            outline: none;
+            color: #fff;
+            font-size: 16px;
+        }
+        
+        .input-box label {
+            position: absolute;
+            left: 0;
+            top: -18px;
+            font-size: 14px;
+            color: #ddd;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        button:hover {
+            background: #fff;
+            color: #000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h2>Create Account</h2>
+
+        <div class="input-box">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Example@gmail/yahoo.com">
+        </div>
+
+        <div class="input-box">
+            <label>Enter Password</label>
+            <input type="password" id="password" placeholder="Enter Password" onkeyup="checkStrength()">
+            <div id="strengthMessage" class="strength"></div>
+        </div>
+
+        <div class="input-box">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password">
+            <div id="matchMessage"></div>
+        </div>
+
+        <button onclick="checkMatch()">sign in</button>
+        <h5>Already have accound?<a href="index.html" style="color: white">
+            Back
+        </a>
+        </h5>
+    </div>
+
+    <script>
+        function checkStrength() {
+            let password = document.getElementById("password").value;
+            let message = document.getElementById("strengthMessage");
+
+            if (password.length < 6) {
+                message.innerHTML = "Weak Password";
+                message.className = "strength weak";
+            } else if (password.match(/[A-Z]/) && password.match(/[0-9]/)) {
+                message.innerHTML = "Strong Password";
+                message.className = "strength strong";
+            } else {
+                message.innerHTML = "Medium Password";
+                message.className = "strength medium";
+            }
+        }
+
+        function checkMatch() {
+            let password = document.getElementById("password").value;
+            let confirm = document.getElementById("confirmPassword").value;
+            let matchMessage = document.getElementById("matchMessage");
+
+            if (password === confirm) {
+                matchMessage.innerHTML = "Passwords Match ✅";
+                matchMessage.style.color = "green";
+            } else {
+                matchMessage.innerHTML = "Passwords Do Not Match ❌";
+                matchMessage.style.color = "red";
+            }
+        }
+    </script>
+</body>
+
+</html>
